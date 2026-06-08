@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials</title>
+  <style>
+    .Testimonials {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .Testimonial-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .Testimonial-header h2 {
+      font-size: 32px;
+      margin: 0 0 8px 0;
+      color: #111827;
+    }
+
+    .Testimonial-header p {
+      color: #6b7280;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .Testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .Testimonial-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 18px;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .Testimonial-text {
+      color: #374151;
+      line-height: 1.6;
+      margin: 0 0 20px 0;
+      font-size: 16px;
+    }
+    
+    .Testiomonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+     
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+    
+    .author-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .author-name {
+      font-weight: 600;
+      color: #111827;
+      margin: 0;
+    }
+
+    .author-role {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 2px 0 0 0;
+    }
+  </style>
+</head>
+<body>
+  
+  <section class="Testimonials">
+    <div class="Testimonial-header">
+      <h2>What Our Customers Say</h2>
+      <p>Trusted by teams at startups and fortune 500s</p>
+    </div>
+
+    <div class="Testimonial-grid">
+
+      <div class="Testimonial-card">
+        <div class="stars">*****</div>
+        <p class="Testimonial-text">"This product cut our reporting time in half. The support team is unreal. Shipped 3 new features we requested in 2 weeks."</p>
+        <div class="Testimonial-author">
+          <img src="https://images.unsplash.com/photo-1779912217721-a3cc453ae9d6?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDN8dG93SlpGc2twR2d8fGVufDB8fHx8fA%3D%3D" alt="wpman with blonde hair" class="author-avatar">
+          <div class="author-info">
+            <p class="author-name">Mercy Peter</p>
+            <p class="author-role">Head of Compliance,Fintech Co</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="Testimonial-card">
+        <div class="stars">*****</div>
+        <p class="Testimonial-text">"We tried 4 other tools. This is the only one my team actually uses daily. Interface is so clean it feels fun."
+        </p>
+        <div class="Testimonial-author">
+          <img src="https://plus.unsplash.com/premium_photo-1688572454849-4348982edf7d?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDZ8dG93SlpGc2twR2d8fGVufDB8fHx8fA%3D%3D" alt="a woman with long hair" class="author-avatar">
+          <div class="author-info">
+            <p class="author-name">Tracey Red</p>
+            <p class="author-role">CEO, Startup FIRM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="Testimonial-card">
+        <div class="stars">*****</div>
+        <p class="Testimonial-text">"Best investment we made this year. ROI was clear within the first month.Setup took 10 minutes."
+        </p>
+        <div class="Testimonial-author">
+          <img src="https://images.unsplash.com/photo-1778301981932-3a047a01eacd?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDI0fHRvd0paRnNrcEdnfHxlbnwwfHx8fHw%3D" alt="dark lady" class="author-avatar">
+          <div class="author-info">
+            <p class="author-name">Lawal Grace</p>
+            <p class="author-role">Head of Ops,Fintech Co</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Contact Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f9fafb;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      line-height: 1.5;
+    }
+    .form-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 32px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .form-title {
+      font-size: 24px;
+      margin: 0 0 8px 0;
+    }
+    .form-desc {
+      color: #6b7280;
+      margin: 0 0 24px 0;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    .required {
+      color: #dc2626;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      color: #111827;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:hover, .form-select:hover, .form-textarea:hover {
+      border-color: #9ca3af;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-help {
+      font-size: 13px;
+      color: #6b7280;
+      margin: 6px 0 0 0;
+    }
+    .form-error {
+      font-size: 13px;
+      color: #dc2626;
+      margin: 6px 0 0 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .form-input[aria-invalid="true"]:focus,
+    .form-select[aria-invalid="true"]:focus,
+    .form-textarea[arai-invalid="true"]:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+    }
+    .form-check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #3b82f6;
+    }
+    .form-check label {
+      font-size: 14px;
+      color: #374151;
+      margin: 0;
+    }
+    fieldset {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 0 0 20px 0;
+    }
+    legend {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 0 8px;
+      color: #374151;
+    }
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .btn {
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+    .btn-primary:focus-visible {
+      outline: 3px solid #3b82f6;
+      outline-offset: 2px;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+    .btn-secondary:hover {
+      background: #f9fafb;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  
+  <form class="form-card" novalidate>
+    <h1 class="form-title">Contact Us</h1>
+    <p class="form-desc">We'll get back to you in 1-2 business days.</p>
+
+    <div class="form-group">
+      <label for="name" class="form-label">
+        Full name <span class="required" aria-label="required">*</span>
+      </label>
+      <input type="text" id="name" name="name" class="form-input" required autocomplete="name" aria-describedby="name-help name-error">
+      <p id="name-help" class="form-help">First and last name</p>
+      <p id="name-error" class="form-error" role="alert" hidden>
+        <span aria-hidden="true">*</span> Please enter your name
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label for="email" class="form-label">
+        Email <span class="required" aria-label="required">*</span>
+      </label>
+      <input type="email" id="email" name="email" class="form-input" required autocomplete="email" aria-invalid="false">
+      <p id="email-error" class="form-error" role="alert" hidden>
+        <span aria-hidden="true">*</span> Enter a valid email like name@example.com
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label for="topic" class="form-label">Topic</label>
+      <select id="topic" name="topic" class="form-select" aria-describedby="topic-help">
+        <option value="">Select a Topic</option>
+        <option value="support">Technical Support</option>
+        <option value="sales">Sales Inquiry</option>
+        <option value="feedback">Feedback</option>
+      </select>
+      <p id="topic-help" class="form-help">Chose what this is about</p>
+    </div>
+
+    <fieldset>
+      <legend>Preferred contact method</legend>
+      <div class="form-check">
+        <input type="radio" id="contact-email" name="contact" value="email" checked>
+        <label for="contact-email">Email</label>
+      </div>
+      <div class="form-check">
+        <input type="radio" id="contact-phone" name="contact-value" value="phone">
+        <label for="contact-phone">Phone</label>
+      </div>
+    </fieldset>
+
+    <div class="form-group">
+      <label for="message" class="form-label">
+        Message <span class="required" aria-label="required">*</span>
+      </label>
+      <textarea name="message" id="message" class="form-textarea" required aria-describedby="message-help"></textarea>
+      <p id="message-help" class="form-help">Max 500 characters</p>
+    </div>
+
+    <div class="form-check">
+      <input type="checkbox" id="consent" name="consent" required>
+      <label for="consent">
+        I agree to the <a href="#">Privacy policy</a> <span class="required" aria-label="required">*</span>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Send message</button>
+      <button type="reset" class="btn btn-secondary">Clear</button>
+    </div>
+  </form>
+
+</body>
+</html>
